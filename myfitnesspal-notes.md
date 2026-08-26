@@ -78,5 +78,21 @@ shadow filtering on new accounts). Not a vuln — reference note.
 ## Session Summary
 7 tests | 0 vulns | 7 secure
 Next: Burp API mapping, Friends flow logic, profile disclosure
+## Test 8: Host Header Injection (Password Reset Poisoning)
+*Endpoint:* POST /api/account/password_reset?operation=initiate
+*Injected:* X-Forwarded-Host, X-Host, X-Forwarded-Scheme
+*Observed:* 202 Accepted; reset email link redirected via
+SendGrid to myfitnesspal.com only
+*Result:* ✅ SECURE — link generation not host-header driven
+
+## Test 9: Reset Token Reuse
+*Steps:* Used reset link once, then re-opened same link
+*Observed:* "Request has expired or is invalid"
+*Result:* ✅ SECURE — single-use token enforced
+
+## Recon Notes
+- Reset tokens delivered via SendGrid click-tracking (upn=)
+- No token in URL — cookie/session-bound reset flow
+- NextAuth stack detected (__Host-next-auth.csrf-token)
 - screenshots/test1-private-diary.png
 - screenshots/test2-invalid-key.png
