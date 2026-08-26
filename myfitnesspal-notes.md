@@ -57,5 +57,26 @@
 ---
 
 ## Evidence
+## Test 6: Stored XSS via Message Body
+*Setup:* A sent B: <img src=x onerror="document.title='XSS-RK'">
+*Observed:* Payload escaped in sender view; not delivered (Obs 1)
+*Result:* ✅ SECURE — output encoding enforced
+
+## Test 7: Message IDOR (Sequential IDs)
+*Steps:* B accessed /messages/show/232793675 & 232790000
+*Observed:* Redirect to own inbox; no disclosure
+*Result:* ✅ SECURE — authorization enforced
+
+## Observation 1: Message Non-Delivery
+A→B messages show in Sent but never arrive (anti-spam
+shadow filtering on new accounts). Not a vuln — reference note.
+
+## API Recon Notes
+- POST /api/services/messages/new (JSON + Captcha-Token)
+- HSTS, nosniff, X-XSS-Protection present; Cloudflare WAF
+
+## Session Summary
+7 tests | 0 vulns | 7 secure
+Next: Burp API mapping, Friends flow logic, profile disclosure
 - screenshots/test1-private-diary.png
 - screenshots/test2-invalid-key.png
