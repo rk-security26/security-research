@@ -43,7 +43,17 @@
 - [ ] Profile page information disclosure
 - [ ] API-level IDOR via Burp Suite
 - [ ] Mail (user messages) object-level access control
+- [ ] 
+## Test 4: Forced Browsing — Diary Settings
+*Steps:* Account B accessed /account/diary-settings
+*Observed:* B's own settings rendered (session-based, no ID param)
+*Result:* ✅ SECURE
 
+## Test 5: Private Recipe IDOR
+*Setup:* Account A created private recipe (ID: 242740440780093)
+*Steps:* Account B accessed /recipe/view/<ID>
+*Observed:* Redirect to /recipe/box — "problem retrieving recipe"
+*Result:* ✅ SECURE — object-level control enforced
 ---
 
 ## Evidence
