@@ -94,5 +94,27 @@ SendGrid to myfitnesspal.com only
 - Reset tokens delivered via SendGrid click-tracking (upn=)
 - No token in URL — cookie/session-bound reset flow
 - NextAuth stack detected (__Host-next-auth.csrf-token)
+- ## Subdomain Recon (passive — hackertarget)
+In-scope assets found:
+- api / identity-api / inbox-api / fitness-session-api
+- image-assets.integ.* (CloudFront signed URLs)
+- link2/3.brazestaging.* (staging)
+Out of scope (avoid): community., community-stage.
+
+## API Docs Recon (myfitnesspalapi.com/docs — browse only)
+- OAuth2: /oauth2/auth | /oauth2/token | /oauth2/revoke
+- GET/PATCH /users/:userid | /diary/ CRUD | /subscription/
+- Legacy V1 actions documented (possibly live):
+  fetch_user_info, get_food_summary, subscribe_to_user_updates
+
+## Unauthenticated API Checks
+- GET /user/1 → 404 (legacy 2006-16 Rails footer)
+- GET /profile/diary → Cloudflare challenge
+- Result: No unauth exposure; OAuth required
+
+## NEXT SESSION PLAN
+1. Android + Burp: intercept MFP app → extract OAuth token
+2. BOLA: GET/PATCH /users/:userid with Account B token
+3. Subscription/premium abuse tests
 - screenshots/test1-private-diary.png
 - screenshots/test2-invalid-key.png
