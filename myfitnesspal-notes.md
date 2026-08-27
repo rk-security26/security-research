@@ -116,5 +116,22 @@ Out of scope (avoid): community., community-stage.
 1. Android + Burp: intercept MFP app → extract OAuth token
 2. BOLA: GET/PATCH /users/:userid with Account B token
 3. Subscription/premium abuse tests
+4. ## OAuth / Mobile API Recon
+- Docs examples use placeholders; no client_id leak
+- GitHub code search: no live credentials found
+- API confirmed private; strict registered redirect_uri
+- Public OpenAPI/AsyncAPI specs exist (api-evangelist/myfitnesspal)
+- Legacy v1 API historically password-based (Stanford wearipedia)
+
+## Mobile Interception Attempt
+- Topology: phone hotspot ↔️ laptop (listener *:8080 OK)
+- BLOCKER: Android 15 (HiOS 16) apps reject user-installed CA;
+  requires rooted device/emulator → deferred
+
+## Roadmap (Next Sessions)
+1. APK static analysis (APKMirror → unzip → grep client_id/keys)
+2. Rooted device or emulator for dynamic interception
+3. Web logic: Check-In, Profile disclosure, Friends flow,
+   username enumeration on forgot-password
 - screenshots/test1-private-diary.png
 - screenshots/test2-invalid-key.png
