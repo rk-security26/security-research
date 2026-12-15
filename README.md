@@ -14,7 +14,7 @@ control, IDOR, auth flows, and AI/multi-tenant data leakage.**
 | Target | Focus | Status | Notes |
 |--------|-------|--------|-------|
 | **MyFitnessPal** | OAuth, mobile intercept, API auth | 🧪 Tested | [myfitnesspal-notes.md](./myfitnesspal-notes.md) |
-| **Canva (Cora AI)** | AI context bleed, thread & design IDOR | 🛡️ Patched | *(write-up coming)* |
+| **Canva (Cora AI)** | AI context bleed, thread & design IDOR | 🛡️ Patched | *[canva-cora-ai-recon.md](./canva-cora-ai-recon.md)* |
 
 ---
 
